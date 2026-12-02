@@ -1,6 +1,5 @@
-# Your Own Melody
+# Your Own Melody - Apprends à ton rythme
 
-*Apprends à ton rythme.*
 
 **Your Own Melody** est un prototype web qui aide à préparer une séance de révision avec un assistant IA. L’étudiant décrit son cours, son objectif, le temps dont il dispose et ce qui lui pose problème. Il choisit ensuite les méthodes qu’il souhaite essayer. Le site utilise ces réponses pour composer une mélodie et rédiger un prompt à copier dans un assistant de son choix.
 
