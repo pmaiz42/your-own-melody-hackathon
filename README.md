@@ -6,7 +6,7 @@
 
 Prototype collectif de l’**équipe 1**, développé pendant **hackademIA 2026** dans le cadre du cours **Open Science** à l’**Université de Genève**.
 
-[Essayer la démo](https://your-own-melody.jauntyhatch2.chatgpt.site/) · [Comprendre le code](#comment-le-code-fonctionne) · [Ouvrir le fichier commenté](your_own_melody.html) · [Lancer en local](#lancer-le-prototype-en-local)
+[Essayer la démo](https://your-own-melody.jauntyhatch2.chatgpt.site/) · [Comprendre le code](#comment-le-code-fonctionne) · [Ouvrir le fichier commenté](index.html) · [Lancer en local](#lancer-le-prototype-en-local)
 
 ## Du questionnaire à la séance de révision
 
