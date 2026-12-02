@@ -1,5 +1,4 @@
-# Your Own Melody - Apprends à ton rythme
-
+# Your Own Melody - Apprends à ton rythme.
 
 **Your Own Melody** est un prototype web qui aide à préparer une séance de révision avec un assistant IA. L’étudiant décrit son cours, son objectif, le temps dont il dispose et ce qui lui pose problème. Il choisit ensuite les méthodes qu’il souhaite essayer. Le site utilise ces réponses pour composer une mélodie et rédiger un prompt à copier dans un assistant de son choix.
 
@@ -86,7 +85,7 @@ Tout le prototype tient dans [`index.html`](index.html). Pour lire ce fichier, o
 
 ### Du formulaire aux deux résultats
 
-Le JavaScript s’appuie sur des **catalogues** comme `BUTS`, `DIFFS` et `FORMES` pour préparer les écrans. Un catalogue contient les options proposées à tout le monde. L’objet **`S`** contient ce que la personne a choisi pendant sa séance. Les champs de la page sont reconstruits à partir de ces deux sources. C’est pour cela que le navigateur peut retrouver une case cochée quand on revient à un écran précédent. [Catalogues](index.html#L230-L271) · [État et parcours](index.html#L273-L328)
+Le JavaScript s’appuie sur des **catalogues** comme `BUTS`, `DIFFS` et `FORMES` pour préparer les écrans. Un catalogue contient les options proposées à tout le monde. L’objet **`S`** contient ce que la personne a choisi pendant sa séance. Les champs de la page sont reconstruits à partir de ces deux sources. C’est pour cela que le navigateur peut retrouver une case cochée quand on revient à un écran précédent. [Catalogues](index.html#L268-L315) · [État et parcours](index.html#L317-L390)
 
 ```mermaid
 flowchart TD
@@ -101,14 +100,14 @@ flowchart TD
 
 | Moment | Partie du code à regarder | Ce qui se passe |
 | --- | --- | --- |
-| La page s’ouvre | [`render(false)`](index.html#L749-L762) | Le script affiche le premier écran et branche ses interactions. |
-| Une réponse est saisie | [`bind()`](index.html#L555-L589) et [`setv()`](index.html#L302-L308) | Le champ met à jour `S`. Une case à cocher ajoute ou retire une valeur. Un bouton radio remplace la valeur précédente. |
-| L’étudiant avance | [`valid()`](index.html#L616-L634) et [`steps()`](index.html#L284-L290) | Le code contrôle l’écran courant avant d’avancer dans la liste des étapes. En cas de champ obligatoire manquant, il affiche un message et garde l’écran ouvert. |
-| Les huit questions sont validées | [`recommander()`](index.html#L642-L660) | Les réponses donnent une liste de méthodes suggérées. L’étudiant les voit présélectionnées à l’écran suivant. Le résultat utilise les méthodes finalement cochées dans `S.formes`. |
-| La mélodie prend forme | [`notes()`, `draw()` et `play()`](index.html#L354-L416) | Le code déduit la hauteur et la durée des notes, les dessine dans le SVG et peut les jouer avec Web Audio. |
-| Le résultat s’affiche | [`prompt()`](index.html#L662-L747) et [`copyResult()`](index.html#L600-L612) | Le code assemble le texte à partir de `S`, puis la copie récupère le texte affiché pour le mettre dans le presse-papiers. |
+| La page s’ouvre | [`render(false)`](index.html#L917-L935) | Le script affiche le premier écran et branche ses interactions. |
+| Une réponse est saisie | [`bind()`](index.html#L674-L721) et [`setv()`](index.html#L354-L363) | Le champ met à jour `S`. Une case à cocher ajoute ou retire une valeur. Un bouton radio remplace la valeur précédente. |
+| L’étudiant avance | [`valid()`](index.html#L754-L777) et [`steps()`](index.html#L331-L338) | Le code contrôle l’écran courant avant d’avancer dans la liste des étapes. En cas de champ obligatoire manquant, il affiche un message et garde l’écran ouvert. |
+| Les huit questions sont validées | [`recommander()`](index.html#L787-L811) | Les réponses donnent une liste de méthodes suggérées. L’étudiant les voit présélectionnées à l’écran suivant. Le résultat utilise les méthodes finalement cochées dans `S.formes`. |
+| La mélodie prend forme | [`notes()`, `draw()` et `play()`](index.html#L423-L505) | Le code déduit la hauteur et la durée des notes, les dessine dans le SVG et peut les jouer avec Web Audio. |
+| Le résultat s’affiche | [`prompt()`](index.html#L813-L915) et [`copyResult()`](index.html#L735-L750) | Le code assemble le texte à partir de `S`, puis la copie récupère le texte affiché pour le mettre dans le presse-papiers. |
 
-La mise à jour part toujours de la réponse enregistrée. Le code fabrique la mélodie et le prompt à partir de cette réponse. Par exemple, pour **Autre**, la présence du choix est enregistrée sous l’identifiant `autre` et son détail est stocké dans `S.txt`. La mélodie utilise l’indice de l’option **Autre**, tandis que le prompt peut reprendre les mots exacts saisis. [Calcul des notes](index.html#L367-L389) · [Lecture des libellés](index.html#L320-L328)
+La mise à jour part toujours de la réponse enregistrée. Le code fabrique la mélodie et le prompt à partir de cette réponse. Par exemple, pour **Autre**, la présence du choix est enregistrée sous l’identifiant `autre` et son détail est stocké dans `S.txt`. La mélodie utilise l’indice de l’option **Autre**, tandis que le prompt peut reprendre les mots exacts saisis. [Calcul des notes](index.html#L440-L470) · [Lecture des libellés](index.html#L379-L390)
 
 ### Ce que chaque choix change
 
@@ -135,7 +134,7 @@ Le HTML contient une section vide réservée à l’écran courant.
 <section class="step" id="step"></section>
 ```
 
-À la fin du script, `render(false)` affiche la première étape. À chaque changement d’étape, `render()` consulte `steps()` et `step` pour identifier l’écran courant. La fonction construit le HTML de la question, le place dans `#step` avec `el.innerHTML = h`, puis appelle `bind()` pour que les nouveaux champs réagissent aux interactions. Les styles CSS s’appliquent au contenu ainsi ajouté. [Conteneur HTML](index.html#L212-L226) · [Affichage initial et navigation](index.html#L749-L762)
+À la fin du script, `render(false)` affiche la première étape. À chaque changement d’étape, `render()` consulte `steps()` et `step` pour identifier l’écran courant. La fonction construit le HTML de la question, le place dans `#step` avec `el.innerHTML = h`, puis appelle `bind()` pour que les nouveaux champs réagissent aux interactions. Les styles CSS s’appliquent au contenu ainsi ajouté. [Conteneur HTML](index.html#L246-L263) · [Affichage initial et navigation](index.html#L917-L935)
 
 #### 2. Le JavaScript construit la case à cocher
 
@@ -145,7 +144,7 @@ Sur l’écran des difficultés, `render()` appelle `group()` avec le nom du cha
 ["appl", "Je comprends, mais j'ai du mal à l'appliquer"]
 ```
 
-`group()` transforme cette paire en une case à cocher avec `name="diff"` et `value="appl"`. L’étudiant voit le libellé complet dans le formulaire. Le code lit la valeur courte `appl`, que les règles réutilisent pour reconnaître la difficulté. `diff` se trouve dans `MULTI`, donc plusieurs difficultés peuvent être sélectionnées. [Données du formulaire](index.html#L230-L239) · [Fabrication des champs](index.html#L309-L319)
+`group()` transforme cette paire en une case à cocher avec `name="diff"` et `value="appl"`. L’étudiant voit le libellé complet dans le formulaire. Le code lit la valeur courte `appl`, que les règles réutilisent pour reconnaître la difficulté. `diff` se trouve dans `MULTI`, donc plusieurs difficultés peuvent être sélectionnées. [Données du formulaire](index.html#L268-L280) · [Fabrication des champs](index.html#L364-L378)
 
 #### 3. Quand l’étudiant coche la case, l’état change et la portée se redessine
 
@@ -155,7 +154,7 @@ Le gestionnaire `change` de `bind()` lit le nom du champ, la valeur de la case e
 setv(r.name, r.value, multi ? r.checked : true);
 ```
 
-Si c’est la première difficulté choisie, `S.diff` passe de `[]` à `["appl"]`. Décocher la case retire `"appl"` de la liste. Pour un nouveau choix, `bind()` appelle aussi `touched()` avec la clé `diff:appl`. `touched()` appelle `draw()`, qui demande à `notes()` de recalculer les notes à partir de `S`. La fonction trouve `appl` dans la liste des difficultés et combine son indice dans cette liste avec la position de la note dans la mélodie. La portée SVG reçoit le dessin de la note. Le navigateur peut également la jouer lorsque le son est activé. [Mise à jour de l’état](index.html#L273-L308) · [Gestion du changement](index.html#L555-L568) · [Calcul et dessin des notes](index.html#L367-L427)
+Si c’est la première difficulté choisie, `S.diff` passe de `[]` à `["appl"]`. Décocher la case retire `"appl"` de la liste. Pour un nouveau choix, `bind()` appelle aussi `touched()` avec la clé `diff:appl`. `touched()` appelle `draw()`, qui demande à `notes()` de recalculer les notes à partir de `S`. La fonction trouve `appl` dans la liste des difficultés et combine son indice dans cette liste avec la position de la note dans la mélodie. La portée SVG reçoit le dessin de la note. Le navigateur peut également la jouer lorsque le son est activé. [Mise à jour de l’état](index.html#L317-L363) · [Gestion du changement](index.html#L674-L693) · [Calcul et dessin des notes](index.html#L440-L518)
 
 #### 4. Le choix reste disponible pour la navigation et les suggestions
 
@@ -167,7 +166,7 @@ Dans le **parcours guidé**, `recommander()` s’exécute après les huit questi
 if (has("diff", "appl")) reco.push("casres");
 ```
 
-`casres` est l’identifiant de la méthode **Cas pratiques** dans `FORMES`. La fonction ajoute cette méthode aux suggestions. Sur l’écran suivant, `render()` présélectionne les suggestions et laisse l’étudiant modifier ses choix. Dans le **parcours direct**, l’étudiant sélectionne ses méthodes lui-même. [Validation](index.html#L616-L633) · [Recommandations](index.html#L642-L660) · [Sélection des méthodes](index.html#L517-L530)
+`casres` est l’identifiant de la méthode **Cas pratiques** dans `FORMES`. La fonction ajoute cette méthode aux suggestions. Sur l’écran suivant, `render()` présélectionne les suggestions et laisse l’étudiant modifier ses choix. Dans le **parcours direct**, l’étudiant sélectionne ses méthodes lui-même. [Validation](index.html#L754-L776) · [Recommandations](index.html#L787-L811) · [Sélection des méthodes](index.html#L629-L644)
 
 #### 5. La difficulté et les méthodes choisies deviennent des instructions
 
@@ -179,9 +178,9 @@ if (has("diff", "appl")) d4.push(
 );
 ```
 
-La difficulté et la méthode sont deux choix distincts. La difficulté produit la phrase ci-dessus dans **Comment organiser la séance**. Si l’étudiant a aussi gardé ou coché **Cas pratiques**, `prompt()` tire la consigne du champ `a` de cette méthode dans `FORMES` et l’ajoute à **Les méthodes que je veux utiliser**. Décocher **Cas pratiques** retire la consigne liée à la méthode. La phrase liée à la difficulté reste tant que la réponse `appl` est cochée. [Consignes des méthodes et organisation de la séance](index.html#L707-L729)
+La difficulté et la méthode sont deux choix distincts. La difficulté produit la phrase ci-dessus dans **Comment organiser la séance**. Si l’étudiant a aussi gardé ou coché **Cas pratiques**, `prompt()` tire la consigne du champ `a` de cette méthode dans `FORMES` et l’ajoute à **Les méthodes que je veux utiliser**. Décocher **Cas pratiques** retire la consigne liée à la méthode. La phrase liée à la difficulté reste tant que la réponse `appl` est cochée. [Consignes des méthodes et organisation de la séance](index.html#L867-L895)
 
-`render()` place le texte dans `<pre id="prompt">`. Il devient visible après la composition ou au clic sur **Passer**. Le bouton de copie lit ce même texte depuis l’écran. [Affichage du texte](index.html#L531-L544) · [Révélation et copie](index.html#L590-L612)
+`render()` place le texte dans `<pre id="prompt">`. Il devient visible après la composition ou au clic sur **Passer**. Le bouton de copie lit ce même texte depuis l’écran. [Affichage du texte](index.html#L645-L661) · [Révélation et copie](index.html#L722-L750)
 
 ### Se repérer dans le fichier
 
@@ -195,15 +194,15 @@ Le logo est intégré directement au HTML. Les polices web sont demandées à Go
 
 | Partie du fichier | Ce qu’on y trouve |
 | --- | --- |
-| [Styles CSS](index.html#L14-L195) | Mise en page, thèmes, style des champs, portée et animations. |
-| [Structure HTML](index.html#L198-L227) | En-tête, portée SVG, progression, conteneur du formulaire et navigation. |
-| [Tableaux de données](index.html#L230-L271) | Options de réponse, huit questions d’orientation et seize méthodes de révision. |
-| [État et fonctions utilitaires](index.html#L273-L328) | Réponses, calcul des étapes, affichage des choix et résolution des libellés. |
-| [Portée et audio](index.html#L331-L473) | Calcul des notes, dessin SVG, synthèse Web Audio et animation. |
-| [Rendu et interactions](index.html#L475-L614) | Affichage des écrans, écoute des événements et copie du résultat. |
-| [Validation et recommandations](index.html#L616-L660) | Champs obligatoires, scores des familles et sélection des suggestions. |
-| [Génération du prompt](index.html#L662-L747) | Construction du texte à partir des réponses et des méthodes retenues. |
-| [Navigation](index.html#L749-L762) | Passage à l’étape suivante, retour et remise à zéro. |
+| [Styles CSS](index.html#L20-L226) | Mise en page, thèmes, style des champs, portée et animations. |
+| [Structure HTML](index.html#L229-L264) | En-tête, portée SVG, progression, conteneur du formulaire et navigation. |
+| [Tableaux de données](index.html#L268-L315) | Options de réponse, huit questions d’orientation et seize méthodes de révision. |
+| [État et fonctions utilitaires](index.html#L317-L390) | Réponses, calcul des étapes, affichage des choix et résolution des libellés. |
+| [Portée et audio](index.html#L393-L573) | Calcul des notes, dessin SVG, synthèse Web Audio et animation. |
+| [Rendu et interactions](index.html#L575-L752) | Affichage des écrans, écoute des événements et copie du résultat. |
+| [Validation et recommandations](index.html#L754-L811) | Champs obligatoires, scores des familles et sélection des suggestions. |
+| [Génération du prompt](index.html#L813-L915) | Construction du texte à partir des réponses et des méthodes retenues. |
+| [Navigation](index.html#L917-L935) | Passage à l’étape suivante, retour et remise à zéro. |
 
 ## État du questionnaire et navigation
 
@@ -316,7 +315,7 @@ Chaque objet de `FORMES` a un identifiant `id`, un libellé `l`, une description
 
 Plusieurs réponses influencent directement l’organisation. Le format d’examen apparaît lorsque l’objectif correspondant est sélectionné. Une difficulté d’application ajoute une consigne de passer rapidement aux exercices. Un travail sur une semaine donne lieu à plusieurs séances. La réponse à `q10` définit un rythme indicatif de pauses. Avec une difficulté de concentration et sans durée de pause déduite de `q10`, le code propose une pause toutes les 20 minutes.
 
-La fonction empile les lignes dans un tableau, puis les joint avec un retour à la ligne. Les titres, les règles de tutorat et la demande de bilan servent de trame commune. Les libellés des réponses, les consignes des méthodes et les phrases conditionnelles viennent s’insérer dans cette trame. Ce code génère le texte de départ. La manière de corriger un exercice ou d’expliquer un chapitre dépend ensuite du cours donné et de la réponse de l’assistant externe. [Fonction qui assemble le prompt](index.html#L662-L747)
+La fonction empile les lignes dans un tableau, puis les joint avec un retour à la ligne. Les titres, les règles de tutorat et la demande de bilan servent de trame commune. Les libellés des réponses, les consignes des méthodes et les phrases conditionnelles viennent s’insérer dans cette trame. Ce code génère le texte de départ. La manière de corriger un exercice ou d’expliquer un chapitre dépend ensuite du cours donné et de la réponse de l’assistant externe. [Fonction qui assemble le prompt](index.html#L813-L915)
 
 ### Exemple de bout en bout
 
@@ -360,7 +359,7 @@ La page propose neuf raccourcis vers ChatGPT, Claude, Gemini, NotebookLM, Micros
 | Changer le dessin ou la lecture | Modifie `draw()` pour la portée, `SCALE` pour les hauteurs disponibles, `RHY` pour les durées ou `play()` pour le timbre. Essaie avec peu puis beaucoup de réponses. |
 | Modifier un raccourci | Mets à jour le lien dans l’écran `partition` de `render()`. Vérifie le nouvel onglet et la copie du résultat séparément, puisqu’ils dépendent de mécanismes distincts. |
 
-**Exemple de modification.** Pour reformuler la description de **Cas pratiques** dans la liste, change le champ `d` de l’objet `casres`. Pour reformuler ce que l’assistant devra faire après la sélection de cette méthode, change son champ `a`. Le champ `c` peut modifier la famille à laquelle la méthode appartient et donc son apparition parmi les suggestions. Le test se fait en parcours direct pour vérifier l’affichage et le texte généré, puis en parcours guidé pour vérifier la suggestion. [Catalogue `FORMES`](index.html#L254-L271) · [Règles de suggestion](index.html#L642-L660) · [Consignes des méthodes](index.html#L707-L713)
+**Exemple de modification.** Pour reformuler la description de **Cas pratiques** dans la liste, change le champ `d` de l’objet `casres`. Pour reformuler ce que l’assistant devra faire après la sélection de cette méthode, change son champ `a`. Le champ `c` peut modifier la famille à laquelle la méthode appartient et donc son apparition parmi les suggestions. Le test se fait en parcours direct pour vérifier l’affichage et le texte généré, puis en parcours guidé pour vérifier la suggestion. [Catalogue `FORMES`](index.html#L297-L315) · [Règles de suggestion](index.html#L787-L811) · [Consignes des méthodes](index.html#L867-L875)
 
 ### Scénarios de vérification manuelle
 
